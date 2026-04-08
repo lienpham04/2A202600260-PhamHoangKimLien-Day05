@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Vietnam Airlines - NEO</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --va-gold: #C8972A;
+    --va-teal: #006B78;
+    --va-dark-teal: #004E58;
+    --va-light-teal: #E8F4F6;
+    --va-bubble-bg: #EFF8F9;
+    --va-text: #1A2E35;
+    --va-gray: #6B7C82;
+    --va-light-gray: #F0F2F3;
+    --va-border: #D9E5E8;
+    --va-white: #FFFFFF;
+    --va-btn-gray: #E2E6E8;
+  }
+
+  body {
+    font-family: 'Be Vietnam Pro', sans-serif;
+    background: #f5f7f8;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  .phone-wrapper {
+    width: 390px;
+    height: 844px;
+    background: var(--va-white);
+    border-radius: 40px;
+    overflow: hidden;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.18), 0 0 0 1px rgba(0,0,0,0.06);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+
+  /* Header */
+  .header {
+    background: var(--va-teal);
+    padding: 14px 20px 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 10;
+  }
+
+  .header-logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .logo-lotus {
+    width: 32px;
+    height: 32px;
+  }
+
+  .logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+  }
+
+  .logo-vietnam {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--va-gold);
+    letter-spacing: 0.5px;
+  }
+
+  .logo-airlines {
+    font-size: 12px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.9);
+    letter-spacing: 1.5px;
+  }
+
+  .logo-wing {
+    width: 22px;
+    height: 22px;
+    margin-left: 4px;
+  }
+
+  .header-actions {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+  }
+
+  .header-actions button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    opacity: 0.85;
+    transition: opacity 0.2s;
+  }
+
+  .header-actions button:hover { opacity: 1; }
+
+  /* Chat area */
+  .chat-area {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    scrollbar-width: none;
+    background: var(--va-white);
+  }
+
+  .chat-area::-webkit-scrollbar { display: none; }
+
+  /* Bat dau button */
+  .start-btn-row {
+    display: flex;
+    justify-content: flex-end;
+    animation: fadeSlideDown 0.4s ease both;
+  }
+
+  .start-btn {
+    background: var(--va-teal);
+    color: white;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    padding: 16px 32px;
+    border-radius: 22px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(0, 107, 120, 0.3);
+    transition: transform 0.15s, box-shadow 0.15s;
+    letter-spacing: 0.2px;
+  }
+
+  .start-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(0, 107, 120, 0.4);
+  }
+
+  .start-btn:active { transform: scale(0.97); }
+
+  /* Bot message */
+  .bot-message-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    animation: fadeSlideUp 0.45s ease both;
+    animation-delay: 0.15s;
+  }
+
+  .bot-avatar {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .plane-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .bot-bubble {
+    background: var(--va-bubble-bg);
+    border-radius: 4px 18px 18px 18px;
+    padding: 16px 18px;
+    max-width: 280px;
+    border: 1px solid #D6EEF1;
+  }
+
+  .bot-bubble p {
+    color: var(--va-teal);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.55;
+  }
+
+  /* Quick reply chip */
+  .quick-reply-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding-left: 50px;
+    animation: fadeSlideUp 0.45s ease both;
+    animation-delay: 0.3s;
+  }
+
+  .quick-chip {
+    background: var(--va-btn-gray);
+    color: var(--va-text);
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 10px 18px;
+    border-radius: 20px;
+    border: none;
+    cursor: pointer;
+    transition: background 0.18s, color 0.18s;
+    letter-spacing: 0.1px;
+  }
+
+  .quick-chip:hover {
+    background: var(--va-teal);
+    color: white;
+  }
+
+  /* User message */
+  .user-message-row {
+    display: flex;
+    justify-content: flex-end;
+    animation: fadeSlideUp 0.35s ease both;
+  }
+
+  .user-bubble {
+    background: var(--va-teal);
+    color: white;
+    border-radius: 18px 4px 18px 18px;
+    padding: 12px 18px;
+    max-width: 240px;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  /* Typing indicator */
+  .typing-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    display: none;
+  }
+
+  .typing-bubble {
+    background: var(--va-bubble-bg);
+    border-radius: 4px 18px 18px 18px;
+    padding: 14px 18px;
+    border: 1px solid #D6EEF1;
+    display: flex;
+    gap: 5px;
+    align-items: center;
+  }
+
+  .typing-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--va-teal);
+    animation: typingBounce 1.2s ease-in-out infinite;
+  }
+  .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+  .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+  @keyframes typingBounce {
+    0%, 60%, 100% { transform: translateY(0); opacity: 0.5; }
+    30% { transform: translateY(-6px); opacity: 1; }
+  }
+
+  /* Bottom input area */
+  .input-area {
+    flex-shrink: 0;
+    background: var(--va-white);
+    padding: 10px 14px 8px;
+    border-top: 1px solid var(--va-border);
+  }
+
+  .input-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--va-light-gray);
+    border-radius: 28px;
+    padding: 8px 10px 8px 14px;
+    border: 1.5px solid var(--va-border);
+    transition: border-color 0.2s;
+  }
+
+  .input-row:focus-within {
+    border-color: var(--va-teal);
+    background: white;
+  }
+
+  .attach-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    color: var(--va-gray);
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    transition: color 0.2s;
+  }
+
+  .attach-btn:hover { color: var(--va-teal); }
+
+  #chat-input {
+    flex: 1;
+    border: none;
+    background: none;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 15px;
+    color: var(--va-text);
+    outline: none;
+    min-width: 0;
+  }
+
+  #chat-input::placeholder { color: #9BB0B5; }
+
+  .send-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--va-teal);
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.18s, transform 0.12s;
+    box-shadow: 0 2px 8px rgba(0,107,120,0.2);
+  }
+
+  .send-btn:hover { background: var(--va-dark-teal); transform: scale(1.05); }
+  .send-btn:active { transform: scale(0.95); }
+
+  .disclaimer {
+    text-align: center;
+    font-size: 11.5px;
+    color: var(--va-gray);
+    padding: 6px 0 2px;
+    line-height: 1.5;
+  }
+
+  .disclaimer a {
+    color: var(--va-teal);
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .disclaimer a:hover { text-decoration: underline; }
+
+  /* Animations */
+  @keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeSlideDown {
+    from { opacity: 0; transform: translateY(-8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Mobile full screen */
+  @media (max-width: 430px) {
+    body { background: white; align-items: flex-start; }
+    .phone-wrapper {
+      width: 100%;
+      height: 100vh;
+      border-radius: 0;
+      box-shadow: none;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="phone-wrapper">
+  <!-- Header -->
+  <div class="header">
+    <div class="header-logo">
+      <!-- Lotus SVG -->
+      <svg class="logo-lotus" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="24" cy="32" rx="12" ry="5" fill="#C8972A" opacity="0.3"/>
+        <path d="M24 8 C18 14 14 20 14 26 C14 30 18 34 24 34 C30 34 34 30 34 26 C34 20 30 14 24 8Z" fill="#C8972A"/>
+        <path d="M14 16 C8 18 6 24 8 30 C10 34 15 36 20 33 C16 28 14 22 14 16Z" fill="#C8972A" opacity="0.7"/>
+        <path d="M34 16 C40 18 42 24 40 30 C38 34 33 36 28 33 C32 28 34 22 34 16Z" fill="#C8972A" opacity="0.7"/>
+        <path d="M9 22 C4 22 2 28 4 33 C6 37 12 38 16 35 C12 30 9 26 9 22Z" fill="#C8972A" opacity="0.45"/>
+        <path d="M39 22 C44 22 46 28 44 33 C42 37 36 38 32 35 C36 30 39 26 39 22Z" fill="#C8972A" opacity="0.45"/>
+      </svg>
+
+      <div class="logo-text">
+        <span class="logo-vietnam">Vietnam</span>
+        <span class="logo-airlines">AIRLINES</span>
+      </div>
+
+      <!-- Wing mark -->
+      <svg class="logo-wing" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="16" cy="16" r="15" stroke="#C8972A" stroke-width="1.5" fill="none"/>
+        <path d="M6 20 C10 10 22 8 26 14 C22 12 16 13 12 18 L26 16 C24 20 18 22 12 22 Z" fill="#C8972A"/>
+      </svg>
+    </div>
+
+    <div class="header-actions">
+      <button title="Mở rộng">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+          <polyline points="15 3 21 3 21 9"/>
+          <line x1="10" y1="14" x2="21" y2="3"/>
+        </svg>
+      </button>
+      <button title="Đóng" onclick="if(confirm('Đóng chat?')) window.close()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Chat Area -->
+  <div class="chat-area" id="chatArea">
+
+    <!-- Bắt đầu button -->
+    <div class="start-btn-row">
+      <button class="start-btn" onclick="handleStart()">Bắt đầu</button>
+    </div>
+
+    <!-- Bot greeting -->
+    <div class="bot-message-row">
+      <div class="bot-avatar">
+        <!-- Animated plane icon -->
+        <svg class="plane-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="24" cy="24" r="23" fill="#E8F5F7" stroke="#B0D8DD" stroke-width="1"/>
+          <!-- Plane body -->
+          <g transform="rotate(-30, 24, 24)">
+            <ellipse cx="24" cy="22" rx="5" ry="12" fill="#006B78"/>
+            <!-- Wings -->
+            <path d="M24 20 L8 26 L14 26 L24 23 L34 26 L40 26 Z" fill="#C8972A"/>
+            <!-- Tail -->
+            <path d="M24 32 L18 38 L20 38 L24 34 L28 38 L30 38 Z" fill="#C8972A"/>
+            <!-- Window -->
+            <circle cx="24" cy="18" r="2" fill="white" opacity="0.8"/>
+          </g>
+        </svg>
+      </div>
+      <div class="bot-bubble">
+        <p>Xin chào, chúc Quý khách một ngày tốt lành! ❤️ Đây là NEO, trợ lý ảo của Vietnam Airlines. Quý khách muốn NEO hỗ trợ về vấn đề gì ạ?</p>
+      </div>
+    </div>
+
+    <!-- Quick reply -->
+    <div class="quick-reply-row">
+      <button class="quick-chip" onclick="sendQuick(this)">Điều khoản sử dụng</button>
+    </div>
+
+    <!-- Typing indicator (hidden) -->
+    <div class="typing-row" id="typingRow">
+      <div class="bot-avatar">
+        <svg class="plane-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="24" cy="24" r="23" fill="#E8F5F7" stroke="#B0D8DD" stroke-width="1"/>
+          <g transform="rotate(-30, 24, 24)">
+            <ellipse cx="24" cy="22" rx="5" ry="12" fill="#006B78"/>
+            <path d="M24 20 L8 26 L14 26 L24 23 L34 26 L40 26 Z" fill="#C8972A"/>
+            <path d="M24 32 L18 38 L20 38 L24 34 L28 38 L30 38 Z" fill="#C8972A"/>
+            <circle cx="24" cy="18" r="2" fill="white" opacity="0.8"/>
+          </g>
+        </svg>
+      </div>
+      <div class="typing-bubble">
+        <div class="typing-dot"></div>
+        <div class="typing-dot"></div>
+        <div class="typing-dot"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Input Area -->
+  <div class="input-area">
+    <div class="input-row">
+      <button class="attach-btn" title="Đính kèm">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21.44 11.05l-9.19 9.19a6 6 0 01-8.49-8.49l9.19-9.19a4 4 0 015.66 5.66l-9.2 9.19a2 2 0 01-2.83-2.83l8.49-8.48"/>
+        </svg>
+      </button>
+      <input type="text" id="chat-input" placeholder="Nhập câu hỏi của Quý khách tại đây" autocomplete="off" onkeydown="if(event.key==='Enter') sendMessage()"/>
+      <button class="send-btn" onclick="sendMessage()" title="Gửi">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="22" y1="2" x2="11" y2="13"/>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+        </svg>
+      </button>
+    </div>
+    <div class="disclaimer">
+      NEO có thể sai sót, hãy kiểm tra thông tin quan trọng.<br>
+      <a href="#">Điều khoản sử dụng</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  const chatArea = document.getElementById('chatArea');
+  const input = document.getElementById('chat-input');
+  const typingRow = document.getElementById('typingRow');
+
+  const botReplies = {
+    'điều khoản sử dụng': 'Quý khách vui lòng xem Điều khoản sử dụng tại trang web chính thức của Vietnam Airlines tại vietnamairlines.com. Nếu Quý khách cần hỗ trợ thêm, NEO luôn sẵn sàng giúp đỡ ạ!',
+    'default': 'Cảm ơn Quý khách đã liên hệ. NEO sẽ hỗ trợ Quý khách ngay! Quý khách có thể cho NEO biết thêm chi tiết để được hỗ trợ tốt nhất ạ?'
+  };
+
+  function scrollToBottom() {
+    setTimeout(() => chatArea.scrollTo({ top: chatArea.scrollHeight, behavior: 'smooth' }), 50);
+  }
+
+  function addUserMessage(text) {
+    const row = document.createElement('div');
+    row.className = 'user-message-row';
+    row.innerHTML = `<div class="user-bubble">${text}</div>`;
+    chatArea.insertBefore(row, typingRow);
+    scrollToBottom();
+  }
+
+  function addBotMessage(text) {
+    const planeHTML = `<svg class="plane-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="24" cy="24" r="23" fill="#E8F5F7" stroke="#B0D8DD" stroke-width="1"/>
+      <g transform="rotate(-30, 24, 24)">
+        <ellipse cx="24" cy="22" rx="5" ry="12" fill="#006B78"/>
+        <path d="M24 20 L8 26 L14 26 L24 23 L34 26 L40 26 Z" fill="#C8972A"/>
+        <path d="M24 32 L18 38 L20 38 L24 34 L28 38 L30 38 Z" fill="#C8972A"/>
+        <circle cx="24" cy="18" r="2" fill="white" opacity="0.8"/>
+      </g></svg>`;
+
+    const row = document.createElement('div');
+    row.className = 'bot-message-row';
+    row.style.animationDelay = '0s';
+    row.innerHTML = `<div class="bot-avatar">${planeHTML}</div><div class="bot-bubble"><p>${text}</p></div>`;
+    chatArea.insertBefore(row, typingRow);
+    scrollToBottom();
+  }
+
+  function showTyping() {
+    typingRow.style.display = 'flex';
+    scrollToBottom();
+  }
+
+  function hideTyping() {
+    typingRow.style.display = 'none';
+  }
+
+  function getBotReply(userText) {
+    const key = userText.toLowerCase().trim();
+    for (const [k, v] of Object.entries(botReplies)) {
+      if (k !== 'default' && key.includes(k)) return v;
+    }
+    return botReplies['default'];
+  }
+
+  function sendMessage() {
+    const text = input.value.trim();
+    if (!text) return;
+    input.value = '';
+    addUserMessage(text);
+    showTyping();
+    setTimeout(() => {
+      hideTyping();
+      addBotMessage(getBotReply(text));
+    }, 1200 + Math.random() * 600);
+  }
+
+  function sendQuick(btn) {
+    const text = btn.textContent;
+    btn.closest('.quick-reply-row').remove();
+    addUserMessage(text);
+    showTyping();
+    setTimeout(() => {
+      hideTyping();
+      addBotMessage(getBotReply(text));
+    }, 1000);
+  }
+
+  function handleStart() {
+    // already started
+  }
+</script>
+</body>
+</html>
